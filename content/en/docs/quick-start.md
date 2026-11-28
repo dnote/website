@@ -42,11 +42,11 @@ dnote view
 # Search with full-text search ("cleaning container" finds "clean up...containers")
 dnote find "cleaning container"
 
-# Edit a note (opens in your configured editor)
-dnote edit docker 1
+# Edit the note with ID 1 (opens in your configured editor)
+dnote edit 1
 
-# Remove a note
-dnote remove docker 1
+# Remove the note with ID 1
+dnote remove 1
 
 # Remove an entire book
 dnote remove docker
