@@ -21,7 +21,7 @@ A config file looks like following:
 ```yaml
 editor: vi
 apiEndpoint: http://localhost:3001/api
-enableUpgradeCheck: true
+enableUpgradeCheck: false
 ```
 
 ### editor
@@ -39,7 +39,7 @@ Server URL for syncing notes.
 
 ### enableUpgradeCheck
 
-Check for new versions occasionally.
+When `true`, `add` and `sync` ask about once every 8 weeks whether to check GitHub for a newer release. Dnote never asks when it isn't running in a terminal.
 
-* **Default:** `true`
+* **Default:** `false`
 * **Values:** `true`, `false`

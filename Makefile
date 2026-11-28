@@ -1,6 +1,6 @@
 .PHONY: install serve deploy
 
-HUGO_VERSION=0.123.7
+HUGO_VERSION=0.164.0
 
 install:
 	@command -v hugo >/dev/null 2>&1 || { \

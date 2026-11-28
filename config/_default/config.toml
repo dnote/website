@@ -4,7 +4,7 @@ theme = "basic"
 defaultContentLanguage = "en"
 enableRobotsTXT = true
 
-disableKinds = ["taxonomy", "taxonomyTerm"]
+disableKinds = ["taxonomy"]
 
 [markup]
   [markup.highlight]
