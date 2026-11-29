@@ -260,6 +260,10 @@
     .section-support {
       text-wrap: balance;
     }
+    // Each sentence of the support text starts on its own line.
+    .support-line {
+      display: block;
+    }
     max-width: rem(640px);
     margin: 0 auto;
     text-align: center;
