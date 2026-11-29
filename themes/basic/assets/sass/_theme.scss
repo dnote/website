@@ -1,23 +1,25 @@
+// Colors map to the CSS variables in _tokens.scss so they follow light and dark mode.
+
 // basic colors
-$black: #2a2a2a;
-$white: #ffffff;
-$light: #f7f9fa;
-$gray: #686868;
-$light-gray: #8c8c8c;
-$lighter-gray: #f3f3f3;
-$dark-gray: #637283;
+$black: var(--text);
+$white: var(--surface);
+$light: var(--bg);
+$gray: var(--text-muted);
+$light-gray: var(--text-muted);
+$lighter-gray: var(--surface-muted);
+$dark-gray: var(--text-muted);
 
 // primary colors
-$first: #072a40;
-$second: #e7e7e7;
-$third: #0a4b73;
+$first: var(--text);
+$second: var(--border);
+$third: var(--accent);
 
 // functional colors
-$border-color: #d8d8d8;
-$border-color-light: $lighter-gray;
+$border-color: var(--border);
+$border-color-light: var(--border);
 
-$link: #6f53c0;
-$link-hover: darken($link, 5%);
+$link: var(--accent);
+$link-hover: var(--accent-hover);
 
 $danger-text: #cb2431;
 $danger-background: #f8d7da;
@@ -26,4 +28,4 @@ $blue: #0668d7;
 $light-blue: #ecf4ff;
 $green: #28a755;
 
-$active: #49abfd;
+$active: var(--accent);
