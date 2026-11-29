@@ -26,7 +26,7 @@ Start the server:
 docker compose up -d
 ```
 
-Access at `http://localhost:3001`.
+Open `http://localhost:3001` and create the first account. The home page then shows how to connect the CLI, and the server's own docs are at `http://localhost:3001/docs`.
 
 ### Configuration
 
@@ -106,16 +106,13 @@ cp ./dnote_data/dnote.db ./backup-$(date +%Y%m%d).db
 
 ## Connecting CLI to Server
 
-Edit your Dnote CLI config at `$XDG_CONFIG_HOME/dnote/dnoterc` (typically `~/.config/dnote/dnoterc`):
-
-```yaml
-apiEndpoint: https://dnote.example.com/api
-```
-
-Then log in:
+Point the CLI at your server, then log in:
 
 ```bash
+dnote config set apiEndpoint https://dnote.example.com/api
 dnote login
 ```
+
+This needs CLI 0.18.1 or later. On older versions, set `apiEndpoint` in the [config file](../../cli/configuration/) instead.
 
 See [CLI configuration](../../cli/configuration/) for more details.

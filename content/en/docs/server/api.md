@@ -4,7 +4,7 @@ description: Dnote Server API documentation
 weight: 5
 ---
 
-The Dnote server provides a REST API (v3) for syncing notes and books.
+The Dnote server provides a REST API (v3) for syncing notes and books, and an [MCP](#mcp) endpoint for AI apps.
 
 ## Base URL
 
@@ -120,8 +120,10 @@ Query parameters:
 - `page` - Page number (default: 1)
 - `year` - Filter by year
 - `month` - Filter by month (1-12)
-- `book` - Filter by book UUID(s)
-- `q` - Search query
+- `book` - Filter by book name. Repeat it for more than one book, like `book=js&book=go`
+- `q` - Search words
+
+A search returns notes that contain every word. A word also matches part of a word, so `book` finds `notebook`. Notes that match whole words come first. A word shorter than three characters matches whole words only. In search results, `content` is a snippet of the match, with each match wrapped in `<dnotehl>` and `</dnotehl>`.
 
 Example:
 
@@ -173,6 +175,8 @@ Example:
 curl -H "Authorization: Bearer your-session-key" \
   https://your-server.com/api/v3/notes/note-uuid
 ```
+
+Returns `404` if the note doesn't exist.
 
 ### Create Note
 
@@ -256,6 +260,9 @@ Scope: `read:book`
 GET /v3/books
 ```
 
+Query parameters:
+- `name` - Only return books whose name contains this text
+
 Example:
 
 ```bash
@@ -296,6 +303,8 @@ curl -H "Authorization: Bearer your-session-key" \
   https://your-server.com/api/v3/books/book-uuid
 ```
 
+Returns `400` for an invalid UUID and `404` if the book doesn't exist.
+
 ### Create Book
 
 Create a new book (notebook/collection).
@@ -319,6 +328,8 @@ curl -X POST https://your-server.com/api/v3/books \
   -H "Content-Type: application/json" \
   -d '{"name":"javascript"}'
 ```
+
+A book name can't be empty, contain spaces or line breaks, or be only numbers. An invalid name returns `400`. The same rules apply when renaming a book.
 
 ### Update Book
 
@@ -360,6 +371,43 @@ Example:
 curl -X DELETE https://your-server.com/api/v3/books/book-uuid \
   -H "Authorization: Bearer your-session-key"
 ```
+
+## MCP
+
+Claude and other apps that support the [Model Context Protocol](https://modelcontextprotocol.io) (MCP) can search, read, add, and edit your notes on the server. Create an [API token](#api-tokens) and connect the app to:
+
+```
+https://your-server.com/api/mcp
+```
+
+### Claude Code
+
+```bash
+claude mcp add --transport http dnote https://your-server.com/api/mcp \
+  --header "Authorization: Bearer dnote_..."
+```
+
+### Claude on the Web and Desktop
+
+In Settings, go to Connectors and add a custom connector. Enter the URL above, choose no sign-in, and add a request header named `Authorization` with the value `Bearer dnote_...`. The server must be reachable from the internet over HTTPS.
+
+### Tools
+
+Each tool runs the same code as the API endpoint it's named after and returns the same JSON.
+
+| Tool | Does | Scopes |
+|---|---|---|
+| `list_books` | List books, optionally by part of a name | `read:book` |
+| `create_book` | Create a book | `add:book` |
+| `update_book` | Rename a book | `edit:book` |
+| `delete_book` | Delete a book and its notes | `remove:book`, `remove:note` |
+| `list_notes` | List or search notes | `read:note` |
+| `get_note` | Get a note | `read:note` |
+| `create_note` | Create a note | `add:note` |
+| `update_note` | Change a note's content or book | `edit:note` |
+| `delete_note` | Delete a note | `remove:note` |
+
+The app sees only the tools its token has scopes for, so give it only the `read` scopes if it shouldn't change your notes. MCP accepts only API tokens, not session keys. Results longer than 100,000 characters are cut off.
 
 ## Health
 
