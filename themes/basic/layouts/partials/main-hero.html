@@ -1,9 +1,5 @@
 <section class="main-hero">
   <div class="hero-inner">
-    <a href="https://github.com/dnote/dnote" target="_blank" rel="noreferrer noopener" class="hero-eyebrow">
-      Free and open source
-    </a>
-
     {{ with .Params.Title }}
       {{/* Keep "Command Line" together so the headline does not split it. */}}
       <h1 class="intro">{{ replace . "Command Line" "Command Line" }}</h1>
@@ -13,19 +9,21 @@
       {{/* Non-breaking hyphens keep "full-text" and "self-hosted" on one line. */}}{{ replace .Params.Description "-" "‑" }}
     </p>
 
-    <div class="intro-actions">
-      <a href="/docs/quick-start/" class="button button-first button-cta">
-        Get started
-      </a>
-      <a href="https://github.com/dnote/dnote" target="_blank" rel="noreferrer noopener" class="button button-first-outline button-cta">
-        View on GitHub
-      </a>
-    </div>
+    <div class="install-wrap">
+      <div class="install-tabs" role="tablist" aria-label="Install method">
+        <button type="button" role="tab" class="install-tab" aria-selected="true" data-install-show="install-script">Script</button>
+        <button type="button" role="tab" class="install-tab" aria-selected="false" data-install-show="install-brew">Homebrew</button>
+      </div>
 
-    <div class="install">
-      <span class="install-prompt" aria-hidden="true">$</span>
-      <code class="install-cmd" id="install-cmd">curl -s https://www.getdnote.com/install | sh</code>
-      <button type="button" class="install-copy" data-copy-target="install-cmd" aria-label="Copy install command"><span class="install-copy-idle">Copy</span><span class="install-copy-done" aria-hidden="true">Copied</span></button>
+      <div class="install">
+        <span class="install-prompt" aria-hidden="true">$</span>
+        {{/* Both commands share one grid cell so the bar keeps its width when switching. */}}
+        <span class="install-cmds">
+          <code class="install-cmd" id="install-script">curl -s https://www.getdnote.com/install | sh</code>
+          <code class="install-cmd is-hidden" id="install-brew" aria-hidden="true">brew install dnote</code>
+        </span>
+        <button type="button" class="install-copy" data-copy-target="install-script" aria-label="Copy install command"><span class="install-copy-idle">Copy</span><span class="install-copy-done" aria-hidden="true">Copied</span></button>
+      </div>
     </div>
   </div>
 
