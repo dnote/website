@@ -19,17 +19,22 @@ if [ -z "${BUCKET_NAME:-}" ]; then
 fi
 
 # build
-hugo --minify
+# Start from an empty public/ so pages that were removed are not uploaded again.
+hugo --minify --cleanDestinationDir
 
 # Add the installation script
 echo "Fetching install script..."
 curl -fsSL https://raw.githubusercontent.com/dnote/dnote/refs/heads/master/install.sh -o public/install
 
 # upload
+# Pages and other unfingerprinted files must be revalidated on every visit.
+# Without a Cache-Control header, browsers cache them heuristically and can keep
+# showing an old page that points to an old stylesheet.
 aws s3 sync public "$BUCKET_NAME" \
   --delete \
   --exclude "js/*" \
   --exclude "sass/*" \
+  --cache-control "no-cache" \
   --acl=public-read
 
 aws s3 sync public/js "$BUCKET_NAME/js" \
