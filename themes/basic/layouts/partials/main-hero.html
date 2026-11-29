@@ -1,17 +1,43 @@
 <section class="main-hero">
-  {{ with .Params.Title }}
-    <h1 class="intro">
-        {{ . }}
-    </h1>
-  {{ end }}
-
-  <p class="intro-support">
-    {{/* Non-breaking hyphens keep "full-text" and "self-hosted" on one line. */}}{{ replace .Params.Description "-" "‑" }}
-  </p>
-
-  <div class="intro-actions">
-    <a href="https://github.com/dnote/dnote#installation" target="_blank" rel="noreferrer noopener" class="button button-first button-cta">
-      Download
+  <div class="hero-inner">
+    <a href="https://github.com/dnote/dnote" target="_blank" rel="noreferrer noopener" class="hero-eyebrow">
+      Free and open source
     </a>
+
+    {{ with .Params.Title }}
+      {{/* Keep "Command Line" together so the headline does not split it. */}}
+      <h1 class="intro">{{ replace . "Command Line" "Command Line" }}</h1>
+    {{ end }}
+
+    <p class="intro-support">
+      {{/* Non-breaking hyphens keep "full-text" and "self-hosted" on one line. */}}{{ replace .Params.Description "-" "‑" }}
+    </p>
+
+    <div class="intro-actions">
+      <a href="/docs/quick-start/" class="button button-first button-cta">
+        Get started
+      </a>
+      <a href="https://github.com/dnote/dnote" target="_blank" rel="noreferrer noopener" class="button button-first-outline button-cta">
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="install">
+      <span class="install-prompt" aria-hidden="true">$</span>
+      <code class="install-cmd" id="install-cmd">curl -s https://www.getdnote.com/install | sh</code>
+      <button type="button" class="install-copy" data-copy-target="install-cmd" aria-label="Copy install command">Copy</button>
+    </div>
+  </div>
+
+  <div class="terminal hero-terminal" data-nosnippet role="img" aria-label="Terminal session adding, viewing, and searching notes with Dnote">
+    <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    <pre class="terminal-body"><span class="t-comment"># Add a note</span>
+<span class="t-prompt">$</span> dnote add docker -c "Use docker system prune to clean up unused containers"
+
+<span class="t-comment"># List notes in a book</span>
+<span class="t-prompt">$</span> dnote view docker
+
+<span class="t-comment"># Full-text search</span>
+<span class="t-prompt">$</span> dnote find "cleaning container"</pre>
   </div>
 </section>

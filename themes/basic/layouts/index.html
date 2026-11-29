@@ -2,154 +2,93 @@
   <div id="T-site-home" class="home">
     {{ partial "main-hero.html" . }}
 
-    <section id="feature-section" class="section section-center">
+    <section id="feature-section" class="section">
       <div class="container">
-        <img src="/img/dnote-cli.png" alt="A demonstration of command line interface listing and adding notes" class="demo section-leading-img" />
-
-        <h2 class="section-heading">
-          Capture knowledge without leaving your terminal
-        </h2>
-
-        <p class="section-support">
-          Quickly save commands, snippets, and insights. Find them later with full‑text search.
-        </p>
-
-        <div class="feature-container">
-          <ul class="list-unstyled row features">
-            <li class="col-12 col-sm-6 col-lg-4">
-              <div class="cli-feature">
-                <h3 class="cli-feature-heading">
-                  Single binary
-                </h3>
-
-                <p class="cli-feature-desc">
-                  No dependencies. Download and run on macOS, Linux, FreeBSD, or Windows.
-                </p>
-              </div>
-            </li>
-            <li class="col-12 col-sm-6 col-lg-4">
-              <div class="cli-feature">
-                <h3 class="cli-feature-heading">
-                  Full-text search
-                </h3>
-
-                <p class="cli-feature-desc">
-                  Search through all your notes instantly. Find commands and snippets without scrolling through history.
-                </p>
-              </div>
-            </li>
-            <li class="col-12 col-sm-6 col-lg-4">
-              <div class="cli-feature">
-                <h3 class="cli-feature-heading">
-                  Bring your own editor
-                </h3>
-
-                <p class="cli-feature-desc">
-                  Your favorite text editor will work with Dnote, whether inside a terminal or as a GUI.
-                </p>
-              </div>
-            </li>
-            <li class="col-12 col-sm-6 col-lg-4">
-              <div class="cli-feature">
-                <h3 class="cli-feature-heading">
-                  SQLite format
-                </h3>
-
-
-                <p class="cli-feature-desc">
-                  One file contains everything. Back it up to any storage, query it with standard tools, or migrate it easily.
-                </p>
-              </div>
-            </li>
-            <li class="col-12 col-sm-6 col-lg-4">
-              <div class="cli-feature">
-                <h3 class="cli-feature-heading">
-                  Free and open source
-                </h3>
-
-
-                <p class="cli-feature-desc">
-                  Inspect the code, contribute improvements, or fork it. Built in the open.
-                </p>
-              </div>
-            </li>
-            <li class="col-12 col-sm-6 col-lg-4">
-              <div class="cli-feature">
-                <h3 class="cli-feature-heading">
-                  First-class agent support
-                </h3>
-
-
-                <p class="cli-feature-desc">
-                  AI agents can save, search, and edit your notes on their own.
-                </p>
-              </div>
-            </li>
-          </ul>
+        <div class="section-intro">
+          <h2 class="section-heading">Capture knowledge without leaving your terminal</h2>
+          <p class="section-support">
+            Quickly save commands, snippets, and insights. Find them later with full‑text search.
+          </p>
         </div>
-      </div>
-    </section>
 
-    <section id="cloud-section" class="section section-center section-gray">
-      <div class="container">
-        <img src="/img/sync.png" alt="Two terminal windows, one from home and the other from work, synchronizing data between them." class="demo section-leading-img" />
-
-        <h2 class="section-heading">
-          Self-hosted server
-        </h2>
-
-        <p class="section-support">
-          Optionally run your own server to sync across devices. Single binary with SQLite, no database setup required. Deploy with Docker or run it directly.
-        </p>
-
-        <ul class="list-unstyled cloud-features row">
-          <li class="col-12 col-sm-6 col-lg-4 offset-lg-2">
-            <div class="feature">
-              <img src="/img/feature-sync.png" alt="A circle with revolving arrows, representing the synchronization of data" class="feature-img" />
-
-              <h3 class="feature-heading">
-                Multi device sync
-              </h3>
-
-
-              <p class="feature-desc">
-                Sync your data between devices with the server.
-              </p>
-            </div>
+        <ul class="list-unstyled feature-grid">
+          <li class="feature-card">
+            <h3 class="feature-card-heading">Single binary</h3>
+            <p class="feature-card-desc">No dependencies. Download and run on macOS, Linux, FreeBSD, or Windows.</p>
           </li>
-
-          <li class="col-12 col-sm-6 col-lg-4">
-            <div class="feature">
-              <img src="/img/feature-web.png" alt="A diagram representing an API access" class="feature-img" />
-
-              <h3 class="feature-heading">
-                API access
-              </h3>
-
-              <p class="feature-desc">
-                Access your notes via REST API. Build integrations or access from any HTTP client.
-              </p>
-            </div>
+          <li class="feature-card">
+            <h3 class="feature-card-heading">Full-text search</h3>
+            <p class="feature-card-desc">Search through all your notes instantly. Find commands and snippets without scrolling through history.</p>
+          </li>
+          <li class="feature-card">
+            <h3 class="feature-card-heading">Bring your own editor</h3>
+            <p class="feature-card-desc">Your favorite text editor will work with Dnote, whether inside a terminal or as a GUI.</p>
+          </li>
+          <li class="feature-card">
+            <h3 class="feature-card-heading">SQLite format</h3>
+            <p class="feature-card-desc">One file contains everything. Back it up to any storage, query it with standard tools, or migrate it easily.</p>
+          </li>
+          <li class="feature-card">
+            <h3 class="feature-card-heading">Free and open source</h3>
+            <p class="feature-card-desc">Inspect the code, contribute improvements, or fork it. Built in the open.</p>
+          </li>
+          <li class="feature-card">
+            <h3 class="feature-card-heading">First-class agent support</h3>
+            <p class="feature-card-desc">AI agents can save, search, and edit your notes on their own.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="oss-section" class="section section-center">
-      <div class="container">
-        <h2 class="section-heading">
-          Free and open source since 2017
-        </h2>
+    <section id="cloud-section" class="section">
+      <div class="container split">
+        <div class="split-text">
+          <h2 class="section-heading">Self-hosted server</h2>
+          <p class="section-support">
+            Optionally run your own server to sync across devices. Single binary with SQLite, no database setup required. Deploy with Docker or run it directly.
+          </p>
 
-        <p class="section-support">
-          Dnote will be always free. Your knowledge belongs to you.
-        </p>
+          <ul class="list-unstyled server-points">
+            <li>
+              <h3 class="server-point-heading">Multi device sync</h3>
+              <p class="server-point-desc">Sync your data between devices with the server.</p>
+            </li>
+            <li>
+              <h3 class="server-point-heading">API access</h3>
+              <p class="server-point-desc">Access your notes via REST API. Build integrations or access from any HTTP client.</p>
+            </li>
+          </ul>
 
+          <a href="/docs/server/docker/" class="link-arrow server-link">Set up a server</a>
+        </div>
 
-        <img src="/img/open-source.svg" alt="A diagram of a programmer on a laptop" class="section-img" />
+        <div class="terminal" data-nosnippet role="img" aria-label="A Docker Compose file for the Dnote server and the command to start it">
+          <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><em>compose.yaml</em></div>
+          <pre class="terminal-body"><span class="t-key">services:</span>
+  <span class="t-key">dnote:</span>
+    <span class="t-key">image:</span> dnote/dnote:latest
+    <span class="t-key">ports:</span>
+      - 3001:3001
+    <span class="t-key">volumes:</span>
+      - ./dnote_data:/data
+    <span class="t-key">restart:</span> unless-stopped
 
+<span class="t-prompt">$</span> docker compose up -d</pre>
+        </div>
       </div>
     </section>
 
+    <section id="oss-section" class="section">
+      <div class="container">
+        <div class="cta-band">
+          <h2 class="section-heading">Free and open source since 2017</h2>
+          <p class="section-support">Dnote will be always free. Your knowledge belongs to you.</p>
+          <div class="intro-actions">
+            <a href="/docs/quick-start/" class="button button-first button-cta">Get started</a>
+            <a href="https://github.com/dnote/dnote" target="_blank" rel="noreferrer noopener" class="button button-first-outline button-cta">Star on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 {{ end }}
