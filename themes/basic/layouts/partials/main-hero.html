@@ -1,12 +1,12 @@
 <section class="main-hero">
   <div class="hero-inner">
     {{ with .Params.Title }}
-      {{/* Keep "Command Line" together so the headline does not split it. */}}
-      <h1 class="intro">{{ replace . "Command Line" "Command Line" }}</h1>
+      {{/* Break the headline before "for You", and keep "Command Line" and "Your Agents" together. */}}
+      <h1 class="intro">{{ replace (replace (replace . " for You" "<br>for You") "Command Line" "Command Line") "Your Agents" "Your Agents" | safeHTML }}</h1>
     {{ end }}
 
     <p class="intro-support">
-      {{/* Non-breaking hyphens keep "full-text" and "self-hosted" on one line, and a non-breaking space keeps "full-text search" together. */}}{{ replace (replace .Params.Description "-" "‑") "full‑text search" "full‑text search" }}
+      {{/* Break the support line after its first sentence. */}}{{ replace (.Params.Description | htmlEscape) ". " ".<br>" | safeHTML }}
     </p>
 
     <div class="install-wrap">

@@ -1,4 +1,4 @@
 ---
-title: A Simple Command Line Notebook
-description: Terminal-based notes with full-text search and a self-hosted server with APIs.
+title: A Command Line Notebook for You and Your Agents
+description: Free and open source since 2017.
 ---
