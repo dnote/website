@@ -7,6 +7,14 @@
 .home {
   position: relative;
 
+  // Starts a piece of a heading or support text on its own line. On
+  // phones the text wraps on its own, since forced lines break badly there.
+  .line {
+    @include breakpoint(md) {
+      display: block;
+    }
+  }
+
   // Hero
   .main-hero {
     position: relative;

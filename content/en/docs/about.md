@@ -4,7 +4,7 @@ description: About Dnote
 weight: 100
 ---
 
-Dnote is a simple command line notebook for capturing and organizing knowledge.
+Dnote is a simple command line notebook for you and your agents.
 
 ## Guiding Principles
 
