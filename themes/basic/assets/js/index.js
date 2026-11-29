@@ -114,9 +114,9 @@ document.querySelectorAll('[data-copy-target]').forEach(function(btn) {
     }
 
     navigator.clipboard.writeText(el.textContent).then(function() {
-      btn.textContent = 'Copied';
+      btn.classList.add('is-copied');
       setTimeout(function() {
-        btn.textContent = 'Copy';
+        btn.classList.remove('is-copied');
       }, 1500);
     });
   });
