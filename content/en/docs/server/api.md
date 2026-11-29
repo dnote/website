@@ -305,7 +305,7 @@ curl -X DELETE https://your-server.com/api/v3/books/book-uuid \
 
 ## Health
 
-Check if the server is running.
+Check that the server is running and can read its database. Returns `200` with `ok`, or `503` with `database unavailable` if the database query fails. Docker uses this endpoint for its healthcheck.
 
 ```bash
 GET /health
