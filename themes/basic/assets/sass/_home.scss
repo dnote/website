@@ -129,6 +129,24 @@
     font-family: var(--font-sans);
     cursor: pointer;
 
+    // Stack both labels so the button keeps the width of the longer one.
+    display: inline-grid;
+
+    > span {
+      grid-area: 1 / 1;
+    }
+    .install-copy-done {
+      visibility: hidden;
+    }
+    &.is-copied {
+      .install-copy-idle {
+        visibility: hidden;
+      }
+      .install-copy-done {
+        visibility: visible;
+      }
+    }
+
     &:hover {
       color: var(--text);
     }
