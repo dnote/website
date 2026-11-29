@@ -261,6 +261,29 @@ dnote logout
 
 ## Utility Commands
 
+### Config
+
+Read and change [settings](../configuration/#keys) without editing the config file by hand.
+
+```bash
+dnote config get <key>
+dnote config set <key> <value>
+```
+
+The keys are `editor`, `apiEndpoint`, and `enableUpgradeCheck`.
+
+**Examples:**
+
+```bash
+# Connect to your own server
+dnote config set apiEndpoint https://your.server/api
+
+# Print a setting
+dnote config get editor
+```
+
+`set` checks the value before saving it: `apiEndpoint` must be an `http` or `https` URL (a trailing slash is removed), `enableUpgradeCheck` must be `true` or `false`, and `editor` can't be empty. An unknown key or an invalid value exits with `2`. The rest of the config file, including comments, is kept.
+
 ### Version
 
 Display the installed Dnote version.

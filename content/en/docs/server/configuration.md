@@ -11,7 +11,7 @@ Each option can be set via flag or environment variable:
 
 - `--port` / `PORT` - Server port. Default: `3001`
 - `--dbPath` / `DBPath` - Database file path. Default: `$XDG_DATA_HOME/dnote/server.db`
-- `--disableRegistration` / `DisableRegistration` - Disable user registration. Default: `false`
+- `--disableRegistration` / `DisableRegistration` - Disable user registration. Default: `false`. With registration on, a server with no accounts sends visitors to sign up for the first one. With it off, create accounts with [`dnote-server user create`](../commands/#create-user).
 - `--logLevel` / `LOG_LEVEL` - Log level (`debug`, `info`, `warn`, `error`). Default: `info`
 - `--baseUrl` / `BaseURL` - Full server URL (no trailing slash). Default: `http://localhost:3001`. Set this to the public URL you use to reach the server, such as `https://dnote.example.com`, so links in emails point to the right place.
 

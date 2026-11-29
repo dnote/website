@@ -12,7 +12,22 @@ Dnote follows the [XDG Base Directory](https://specifications.freedesktop.org/ba
 * **Config file:** `$XDG_CONFIG_HOME/dnote/dnoterc`
 * **Database:** `$XDG_DATA_HOME/dnote/dnote.db`
 
-You can customize these locations by setting the `XDG_CONFIG_HOME` and `XDG_DATA_HOME` environment variables. By default they will be under your home directory (`~`).
+You can customize these locations by setting the `XDG_CONFIG_HOME` and `XDG_DATA_HOME` environment variables. If they aren't set, the config file is `~/.config/dnote/dnoterc` and the database is `~/.local/share/dnote/dnote.db`.
+
+On Windows, the config file is `%USERPROFILE%\.dnote\dnote\dnoterc`.
+
+If `~/.dnote/dnoterc` exists from an older version, Dnote uses that file instead.
+
+## Changing Settings
+
+Use [`dnote config`](../commands/#config) to read or change a setting:
+
+```bash
+dnote config set editor vim
+dnote config get apiEndpoint
+```
+
+You can also edit the config file directly.
 
 ## Keys
 
