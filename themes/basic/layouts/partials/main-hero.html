@@ -1,12 +1,12 @@
 <section class="main-hero">
   <div class="hero-inner">
     {{ with .Params.Title }}
-      {{/* Break the headline before "for You", and keep "Command Line" and "Your Agents" together. */}}
-      <h1 class="intro">{{ replace (replace (replace . " for You" "<br>for You") "Command Line" "Command Line") "Your Agents" "Your Agents" | safeHTML }}</h1>
+      {{/* Start "for You" on its own line, and keep "Command Line" and "Your Agents" together. */}}
+      <h1 class="intro"><span class="line">{{ replace (replace (replace (. | htmlEscape) " for You" "</span> <span class=\"line\">for You") "Command Line" "Command Line") "Your Agents" "Your Agents" | safeHTML }}</span></h1>
     {{ end }}
 
     <p class="intro-support">
-      {{/* Break the support line after its first sentence. */}}{{ replace (.Params.Description | htmlEscape) ". " ".<br>" | safeHTML }}
+      {{/* Each sentence starts on its own line. */}}<span class="line">{{ replace (.Params.Description | htmlEscape) ". " ".</span> <span class=\"line\">" | safeHTML }}</span>
     </p>
 
     <div class="install-wrap">
