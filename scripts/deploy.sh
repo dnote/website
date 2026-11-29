@@ -30,7 +30,6 @@ aws s3 sync public "$BUCKET_NAME" \
   --delete \
   --exclude "js/*" \
   --exclude "sass/*" \
-  --exclude "fonts/*" \
   --acl=public-read
 
 aws s3 sync public/js "$BUCKET_NAME/js" \
@@ -40,10 +39,6 @@ aws s3 sync public/js "$BUCKET_NAME/js" \
 aws s3 sync public/sass "$BUCKET_NAME/sass" \
   --delete \
   --cache-control "max-age=31536000,public"  \
-  --acl=public-read
-aws s3 sync public/fonts "$BUCKET_NAME/fonts" \
-  --delete \
-  --cache-control "max-age=31536000,public" \
   --acl=public-read
 
 # invalidate cdn cache
