@@ -21,7 +21,6 @@ $header-offset: rem(74px);
 
 .breadcrumbs {
   margin-bottom: rem(24px);
-  @include font-size('small');
 
   ol {
     display: flex;
