@@ -14,9 +14,45 @@ https://your-server.com/api/v3
 
 ## Authentication
 
+Send an API token or a session key in the `Authorization` header:
+
+```bash
+Authorization: Bearer your-api-token
+```
+
+### API Tokens
+
+An API token lets a script or another app use the API without your password. Create one in the web UI under **Settings > API tokens**, or from the server with [`dnote-server token create`](../commands/#create-token). The token is shown only once, so copy it when you create it. Every token starts with `dnote_`.
+
+Example:
+
+```bash
+curl -H "Authorization: Bearer dnote_..." \
+  https://your-server.com/api/v3/notes
+```
+
+Each token has scopes that say what it can do:
+
+| Scope | Allows |
+|---|---|
+| `read:note` | List and get notes |
+| `add:note` | Create notes |
+| `edit:note` | Update notes |
+| `remove:note` | Delete notes |
+| `read:book` | List and get books |
+| `add:book` | Create books |
+| `edit:book` | Rename books |
+| `remove:book` | Delete books |
+
+Each endpoint below lists the scopes it needs. Deleting a book needs both `remove:book` and `remove:note`, since its notes are deleted with it. Downloading changes with sync needs `read:note` and `read:book`, and sending changes also needs the add, edit, and remove scopes for what changed.
+
+A request the token has no scope for fails with `403`. A token can't sign in or out, and it only works on API routes, not the web UI.
+
+A token stops working when it expires, if it was given an expiration, or when it's revoked. A user can have up to 50 tokens.
+
 ### Sign In
 
-Authenticate by signing in to get a session key:
+Sign in with an email and password to get a session key:
 
 ```bash
 POST /v3/signin
@@ -51,6 +87,8 @@ Use the session key in subsequent requests:
 Authorization: Bearer your-session-key
 ```
 
+A session key works on every endpoint, with no scopes.
+
 ### Sign Out
 
 End the current session and invalidate the session key.
@@ -71,6 +109,8 @@ curl -X POST https://your-server.com/api/v3/signout \
 ### List Notes
 
 Get all notes for the authenticated user.
+
+Scope: `read:note`
 
 ```bash
 GET /v3/notes
@@ -121,6 +161,8 @@ Response:
 
 Retrieve a specific note by UUID.
 
+Scope: `read:note`
+
 ```bash
 GET /v3/notes/{noteUUID}
 ```
@@ -135,6 +177,8 @@ curl -H "Authorization: Bearer your-session-key" \
 ### Create Note
 
 Create a new note in a book.
+
+Scope: `add:note`
 
 ```bash
 POST /v3/notes
@@ -161,6 +205,8 @@ curl -X POST https://your-server.com/api/v3/notes \
 
 Update an existing note. All fields are optional.
 
+Scope: `edit:note`
+
 ```bash
 PATCH /v3/notes/{noteUUID}
 Content-Type: application/json
@@ -185,6 +231,8 @@ curl -X PATCH https://your-server.com/api/v3/notes/note-uuid \
 
 Delete a note by UUID.
 
+Scope: `remove:note`
+
 ```bash
 DELETE /v3/notes/{noteUUID}
 ```
@@ -201,6 +249,8 @@ curl -X DELETE https://your-server.com/api/v3/notes/note-uuid \
 ### List Books
 
 Get all books for the authenticated user.
+
+Scope: `read:book`
 
 ```bash
 GET /v3/books
@@ -233,6 +283,8 @@ Response:
 
 Retrieve a specific book by UUID.
 
+Scope: `read:book`
+
 ```bash
 GET /v3/books/{bookUUID}
 ```
@@ -247,6 +299,8 @@ curl -H "Authorization: Bearer your-session-key" \
 ### Create Book
 
 Create a new book (notebook/collection).
+
+Scope: `add:book`
 
 ```bash
 POST /v3/books
@@ -270,6 +324,8 @@ curl -X POST https://your-server.com/api/v3/books \
 
 Rename an existing book.
 
+Scope: `edit:book`
+
 ```bash
 PATCH /v3/books/{bookUUID}
 Content-Type: application/json
@@ -291,6 +347,8 @@ curl -X PATCH https://your-server.com/api/v3/books/book-uuid \
 ### Delete Book
 
 Delete a book and all its notes.
+
+Scopes: `remove:book` and `remove:note`
 
 ```bash
 DELETE /v3/books/{bookUUID}
