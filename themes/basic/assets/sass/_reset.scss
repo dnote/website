@@ -29,6 +29,7 @@
 }
 
 html {
+  scrollbar-gutter: stable;
   font-family: sans-serif;
   line-height: 1.15;
   -webkit-text-size-adjust: 100%;
@@ -41,13 +42,15 @@ article, aside, figcaption, figure, footer, header, hgroup, main, nav, section {
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
-  color: #212529;
+  color: var(--text);
   text-align: left;
-  background-color: #fff;
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 [tabindex="-1"]:focus {
@@ -140,12 +143,12 @@ sup {
 }
 
 a {
-  color: #007bff;
+  color: var(--accent);
   background-color: transparent;
 }
 
 a:hover {
-  color: #0056b3;
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
@@ -167,7 +170,7 @@ pre,
 code,
 kbd,
 samp {
-  font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 1em;
 }
 

@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="docs-container">
   {{ partial "breadcrumbs.html" . }}
+  <div class="docs-layout">
   <div class="docs-content">
     <article>
       {{ .Content }}
@@ -18,6 +19,9 @@
       </ul>
       {{ end }}
     </article>
+  </div>
+  {{/* Empty column keeps the content as wide as on pages with a table of contents. */}}
+  <aside class="toc" aria-hidden="true"></aside>
   </div>
 </div>
 {{ end }}

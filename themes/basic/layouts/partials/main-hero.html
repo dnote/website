@@ -6,7 +6,7 @@
   {{ end }}
 
   <p class="intro-support">
-    {{ .Params.Description }}
+    {{/* Non-breaking hyphens keep "full-text" and "self-hosted" on one line. */}}{{ replace .Params.Description "-" "‑" }}
   </p>
 
   <div class="intro-actions">

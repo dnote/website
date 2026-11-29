@@ -12,7 +12,9 @@
     font-size: 2.9rem;
     margin: 0;
     color: $first;
-    font-weight: 700;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
     // font-weight: 400;
     @include font-size("5x-large");
     @include breakpoint(md) {
@@ -22,7 +24,8 @@
 
   .intro-support {
     @include font-size("x-large");
-    color: #41506b;
+    text-wrap: pretty;
+    color: var(--text-muted);
     margin-top: rem(8px);
     margin-bottom: 0;
     font-weight: 500;
@@ -76,8 +79,12 @@
     margin-bottom: -58px;
     text-align: center;
     padding: rem(142px) rem(14px) rem(160px);
-    // background: linear-gradient(270deg, #f4f7ff 0%, #f4f5f8 100%);
-    background: #f7f8fa;
+    background: radial-gradient(
+        ellipse 60% 70% at 50% 0%,
+        color-mix(in srgb, var(--accent) 12%, transparent),
+        transparent 70%
+      ),
+      var(--bg);
 
     @include breakpoint(md) {
       padding: rem(160px) rem(28px);
@@ -98,7 +105,9 @@
     }
 
     &.section-gray {
-      background: #f7f8fa;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     &.section-center {
@@ -119,7 +128,9 @@
 
   .section-heading {
     @include font-size("3x-large");
-    line-height: 1.3em;
+    text-wrap: balance;
+    line-height: 1.25em;
+    letter-spacing: -0.025em;
   }
   .section-subheading {
     @include font-size("large");
@@ -129,7 +140,8 @@
     margin-top: rem(24px);
   }
   .section-support {
-    color: #41506b;
+    color: var(--text-muted);
+    text-wrap: pretty;
     margin-left: auto;
     margin-right: auto;
     margin-top: rem(24px);
@@ -155,7 +167,8 @@
     }
   }
   .cli-feature-heading {
-    @include font-size("x-large");
+    @include font-size("large");
+    font-weight: 600;
     margin-bottom: 0;
     // margin-left: rem(20px);
     position: relative;
@@ -163,21 +176,20 @@
 
     &:before {
       position: absolute;
-      background: url("/img/check-square.svg") no-repeat;
+      background: var(--accent);
+      -webkit-mask: url("/img/check-square.svg") no-repeat center / contain;
+      mask: url("/img/check-square.svg") no-repeat center / contain;
       content: "";
-      height: 19px;
+      height: 18px;
       left: 0;
       width: 18px;
-      margin-top: 4px;
-
-      @include breakpoint(md) {
-        margin-top: 9px;
-      }
+      top: 50%;
+      transform: translateY(-50%);
     }
   }
   .cli-feature-desc {
     margin: 0;
-    color: #41506b;
+    color: var(--text-muted);
   }
 
   .section-leading-img {
@@ -197,7 +209,7 @@
 
   #feature-section {
     .section-support {
-      max-width: rem(740px);
+      max-width: rem(820px);
     }
   }
   #cloud-section {

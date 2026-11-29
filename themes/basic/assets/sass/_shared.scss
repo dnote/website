@@ -3,34 +3,14 @@
 @import "./vendor/rem";
 @import "./font";
 
-@font-face {
-  font-family: "Source Sans Pro";
-  src: url("../fonts/SourceSansPro-Regular.ttf.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Source Sans Pro";
-  src: url("../fonts/SourceSansPro-Light.ttf.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Source Sans Pro";
-  src: url("../fonts/SourceSansPro-Bold.ttf.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
 
 html {
   font-size: 62.5%; /* 1.0 rem = 10px */
 }
 body {
   font-size: 1.6rem; /* 16px */
-  font-family: "Source Sans Pro", sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.6;
   font-style: normal;
   margin: 0;
 }
@@ -41,6 +21,8 @@ body {
 .footer {
   text-align: center;
   padding: 3em 0;
+  border-top: 1px solid var(--border);
+  @include font-size("small");
   // color: $white;
   // background: $first;
   //margin-top: rem(60px);
@@ -92,7 +74,7 @@ body {
         bottom: 0;
         //top: 87%;
         border: 8px solid transparent;
-        border-bottom-color: rgba(27, 31, 35, 0.15);
+        border-bottom-color: var(--border);
         position: absolute;
         display: inline-block;
         content: "";
@@ -104,7 +86,7 @@ body {
         bottom: -1px;
         //top: 92%;
         border: 7px solid transparent;
-        border-bottom-color: #fff;
+        border-bottom-color: var(--surface);
         position: absolute;
         display: inline-block;
         content: "";
@@ -123,21 +105,22 @@ body {
     //margin-top: 10px;
     display: none;
     position: absolute;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.14);
+    box-shadow: var(--shadow-lg);
+    border-bottom: 1px solid var(--border);
     left: 0;
     right: 0;
-    background-color: white;
+    background-color: var(--surface);
     z-index: 1;
   }
 
   .dropdown-link {
     display: block;
     padding: 10px 20px;
-    color: #484848;
+    color: var(--text);
 
     &:hover {
       text-decoration: none;
-      color: #4577cc;
+      color: var(--accent);
     }
   }
 
@@ -156,9 +139,6 @@ main {
   @include font-size("medium");
 }
 
-a {
-  color: #0d5ec1;
-}
 
 .link {
   text-decoration: none;
@@ -192,8 +172,17 @@ a {
   }
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
 h1 {
   @include font-size("3x-large");
+  letter-spacing: -0.025em;
 }
 h2 {
   @include font-size("2x-large");
@@ -228,15 +217,18 @@ ul, ol {
 
 // Code blocks
 .highlight {
-  border: 1px solid #e5e7eb;
-  margin-bottom: rem(12px);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  margin-bottom: rem(16px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
 
   pre {
     margin: 0;
-    padding: rem(12px);
+    padding: rem(14px) rem(16px);
     overflow-x: auto;
     border-radius: 0;
+    background: transparent;
 
     code {
       margin: 0;
@@ -250,11 +242,12 @@ ul, ol {
 // Inline code styling
 :not(pre) > code {
   padding: rem(2px) rem(6px);
-  background-color: $lighter-gray;
-  color: $black;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 0.9em;
-  border-radius: rem(3px);
+  border: 1px solid var(--border);
+  background-color: var(--surface-muted);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  border-radius: rem(5px);
 
   &::before,
   &::after {
