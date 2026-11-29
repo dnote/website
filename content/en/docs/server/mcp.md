@@ -1,26 +1,21 @@
 ---
 title: MCP
 linkTitle: MCP
-description: Connect Claude and other AI apps to your Dnote server
+description: Connect AI apps and agents to your Dnote server
 weight: 6
 ---
 
-Claude and other apps that support the [Model Context Protocol](https://modelcontextprotocol.io) (MCP) can search, read, add, and edit your notes on the server. Create an [API token](../api/#api-tokens) and connect the app to:
+AI apps and agents that support the [Model Context Protocol](https://modelcontextprotocol.io) (MCP) can search, read, add, and edit your notes on the server.
 
-```
-https://your-server.com/api/mcp
-```
+## Connect an App
 
-## Claude Code
+Create an [API token](../api/#api-tokens), then add an MCP server in your app with:
 
-```bash
-claude mcp add --transport http dnote https://your-server.com/api/mcp \
-  --header "Authorization: Bearer dnote_..."
-```
+- **URL:** `https://your-server.com/api/mcp`
+- **Transport:** HTTP (streamable HTTP)
+- **Header:** `Authorization: Bearer dnote_...`
 
-## Claude on the Web and Desktop
-
-In Settings, go to Connectors and add a custom connector. Enter the URL above, choose no sign-in, and add a request header named `Authorization` with the value `Bearer dnote_...`. The server must be reachable from the internet over HTTPS.
+The app doesn't need to sign in, because the token authenticates it. An app that runs in the cloud, not on your computer, can only connect if your server is reachable from the internet over HTTPS.
 
 ## Tools
 
