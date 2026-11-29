@@ -33,24 +33,6 @@
     margin: 0 auto;
   }
 
-  .hero-eyebrow {
-    display: inline-block;
-    margin-bottom: rem(24px);
-    padding: rem(4px) rem(12px);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text-muted);
-    text-decoration: none;
-    @include font-size("small");
-    font-weight: 500;
-
-    &:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-  }
-
   .intro {
     margin: 0;
     color: var(--text);
@@ -91,13 +73,64 @@
   }
 
   // Install command
-  .install {
+  .install-wrap {
+    margin-top: rem(28px);
+
+    // Nobody installs a CLI from a phone.
+    @include breakpoint(smdown) {
+      display: none;
+    }
+  }
+  .install-tabs {
     display: inline-flex;
-    width: auto;
+    gap: rem(4px);
+    margin-bottom: rem(8px);
+  }
+  .install-tab {
+    padding: rem(2px) rem(10px);
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    @include font-size("small");
+    cursor: pointer;
+
+    &:hover {
+      color: var(--text);
+    }
+    &[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+  }
+  .install-cmds {
+    display: inline-grid;
+    min-width: 0;
+    overflow-x: auto;
+    text-align: left;
+
+    > .install-cmd {
+      grid-area: 1 / 1;
+
+      &.is-hidden {
+        visibility: hidden;
+      }
+    }
+  }
+
+  .install {
+    display: flex;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
     align-items: center;
     gap: rem(10px);
     max-width: 100%;
-    margin-top: rem(28px);
     padding: rem(6px) rem(6px) rem(6px) rem(14px);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -116,7 +149,6 @@
     background: none;
     font-size: inherit;
     white-space: nowrap;
-    overflow-x: auto;
   }
   .install-copy {
     flex-shrink: 0;
@@ -208,7 +240,11 @@
 
   .hero-terminal {
     max-width: rem(760px);
-    margin: rem(56px) auto 0;
+    margin: rem(72px) auto 0;
+
+    @include breakpoint(lg) {
+      margin-top: rem(96px);
+    }
   }
 
   // Sections

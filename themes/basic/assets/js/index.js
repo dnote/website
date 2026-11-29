@@ -121,3 +121,23 @@ document.querySelectorAll('[data-copy-target]').forEach(function(btn) {
     });
   });
 });
+
+// install method tabs
+document.querySelectorAll('[data-install-show]').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    var showId = tab.getAttribute('data-install-show');
+
+    document.querySelectorAll('[data-install-show]').forEach(function(t) {
+      var id = t.getAttribute('data-install-show');
+      t.setAttribute('aria-selected', id === showId ? 'true' : 'false');
+      var cmd = document.getElementById(id);
+      cmd.classList.toggle('is-hidden', id !== showId);
+      cmd.setAttribute('aria-hidden', id !== showId ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('.install-copy').forEach(function(btn) {
+      btn.setAttribute('data-copy-target', showId);
+      btn.classList.remove('is-copied');
+    });
+  });
+});
