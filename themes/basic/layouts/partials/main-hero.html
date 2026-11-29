@@ -6,7 +6,7 @@
     {{ end }}
 
     <p class="intro-support">
-      {{/* Non-breaking hyphens keep "full-text" and "self-hosted" on one line. */}}{{ replace .Params.Description "-" "‑" }}
+      {{/* Non-breaking hyphens keep "full-text" and "self-hosted" on one line, and a non-breaking space keeps "full-text search" together. */}}{{ replace (replace .Params.Description "-" "‑") "full‑text search" "full‑text search" }}
     </p>
 
     <div class="install-wrap">
