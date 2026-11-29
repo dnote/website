@@ -7,243 +7,328 @@
 .home {
   position: relative;
 
-  .intro {
-    margin-bottom: 1.1em;
-    font-size: 2.9rem;
-    margin: 0;
-    color: $first;
-    font-weight: 650;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-    // font-weight: 400;
-    @include font-size("5x-large");
-    @include breakpoint(md) {
-      width: auto;
-    }
-  }
-
-  .intro-support {
-    @include font-size("x-large");
-    text-wrap: pretty;
-    color: var(--text-muted);
-    margin-top: rem(8px);
-    margin-bottom: 0;
-    font-weight: 500;
-    margin-left: auto;
-    margin-right: auto;
-
-    @include breakpoint(md) {
-      width: rem(520px);
-    }
-    @include breakpoint(lg) {
-      width: auto;
-    }
-  }
-
-  .button-cta ~ .button-cta {
-    margin-left: 0;
-    margin-top: rem(12px);
-
-    @include breakpoint(md) {
-      margin-left: rem(12px);
-      margin-top: 0;
-    }
-  }
-  .button-cta {
-    padding: rem(8px) rem(16px);
-    width: rem(300px);
-    text-transform: uppercase;
-
-    @include breakpoint(md) {
-      width: auto;
-      padding: rem(8px) rem(40px);
-    }
-  }
-
-  .intro-actions {
-    margin-top: rem(32px);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-
-    @include breakpoint(md) {
-      flex-direction: row;
-    }
-  }
-
+  // Hero
   .main-hero {
     position: relative;
     top: -58px;
     margin-bottom: -58px;
     text-align: center;
-    padding: rem(142px) rem(14px) rem(160px);
-    background: radial-gradient(
-        ellipse 60% 70% at 50% 0%,
-        color-mix(in srgb, var(--accent) 12%, transparent),
+    padding: rem(112px) rem(20px) rem(64px);
+    background:
+      radial-gradient(
+        ellipse 60% 60% at 50% 0%,
+        color-mix(in srgb, var(--accent) 14%, transparent),
         transparent 70%
       ),
       var(--bg);
 
-    @include breakpoint(md) {
-      padding: rem(160px) rem(28px);
+    @include breakpoint(lg) {
+      padding: rem(152px) rem(20px) rem(96px);
     }
+  }
+
+  .hero-inner {
+    min-width: 0;
+    max-width: rem(960px);
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    margin-bottom: rem(24px);
+    padding: rem(4px) rem(12px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    text-decoration: none;
+    @include font-size("small");
+    font-weight: 500;
+
+    &:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+  }
+
+  .intro {
+    margin: 0;
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    text-wrap: balance;
+    @include font-size("5x-large");
+  }
+
+  .intro-support {
+    @include font-size("large");
+    text-wrap: balance;
+    color: var(--text-muted);
+    max-width: rem(560px);
+    margin: rem(20px) auto 0;
+  }
+
+  .intro-actions {
+    margin-top: rem(32px);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: rem(12px);
+  }
+
+  .button-cta {
+    padding: rem(10px) rem(20px);
+    font-weight: 600;
+
+    &.button-first-outline {
+      border-width: 1px;
+      background: var(--surface);
+    }
+  }
+  .button ~ .button {
+    margin-left: 0;
+  }
+
+  // Install command
+  .install {
+    display: inline-flex;
+    width: auto;
+    align-items: center;
+    gap: rem(10px);
+    max-width: 100%;
+    margin-top: rem(28px);
+    padding: rem(6px) rem(6px) rem(6px) rem(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    @include font-size("small");
+  }
+  .install-prompt {
+    color: var(--text-muted);
+    user-select: none;
+  }
+  .install-cmd {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .install-copy {
+    flex-shrink: 0;
+    padding: rem(4px) rem(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    font: inherit;
+    font-family: var(--font-sans);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--text);
+    }
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+  }
+
+  // Terminal window
+  .terminal {
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #16161a;
+    color: #e4e4e9;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: rem(10px) rem(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    em {
+      margin-left: rem(8px);
+      font-style: normal;
+      color: #8b8b96;
+      @include font-size("x-small");
+    }
+  }
+  .terminal-body {
+    margin: 0;
+    padding: rem(18px) rem(20px);
+    background: transparent;
+    font-family: var(--font-mono);
+    line-height: 1.7;
+    overflow-x: auto;
+    @include font-size("small");
+  }
+  .t-prompt {
+    color: #8b7bf7;
+    user-select: none;
+  }
+  .t-comment {
+    color: #7c7c88;
+  }
+  .t-key {
+    color: #a9a0fa;
+  }
+
+  .hero-terminal {
+    max-width: rem(760px);
+    margin: rem(56px) auto 0;
+  }
+
+  // Sections
+  .section {
+    padding: rem(64px) 0;
 
     @include breakpoint(lg) {
-      padding: rem(192px) 0 rem(140px);
+      padding: rem(96px) 0;
     }
   }
 
-  .section {
-    padding: rem(30px) 0;
-
-    &.section-dark {
-      // background: linear-gradient(270deg, #f4f7ff 0%, #f4f5f8 100%);
-      background: black;
-      color: white;
+  .section-intro {
+    .section-support {
+      text-wrap: balance;
     }
-
-    &.section-gray {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    &.section-center {
-      text-align: center;
-    }
-
-    @include breakpoint(md) {
-      padding: rem(60px) 0;
-    }
-  }
-  .section-text {
-    padding: 0 rem(20px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 100%;
+    max-width: rem(640px);
+    margin: 0 auto;
+    text-align: center;
   }
 
   .section-heading {
+    margin: 0;
     @include font-size("3x-large");
     text-wrap: balance;
-    line-height: 1.25em;
-    letter-spacing: -0.025em;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
   }
-  .section-subheading {
-    @include font-size("large");
-    max-width: rem(740px);
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: rem(24px);
-  }
+
   .section-support {
+    margin: rem(16px) 0 0;
     color: var(--text-muted);
     text-wrap: pretty;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: rem(24px);
+    @include font-size("medium");
+  }
 
-    font-size: inherit;
+  // Features
+  .feature-grid {
+    display: grid;
+    gap: rem(16px);
+    margin-top: rem(48px);
+    grid-template-columns: 1fr;
 
     @include breakpoint(md) {
-      @include font-size("large");
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include breakpoint(lg) {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
+  .feature-card {
+    padding: rem(24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    transition: border-color 0.2s;
 
-  .features {
-    margin-left: auto;
-    margin-right: auto;
-    text-align: left;
-    margin-top: rem(40px);
+    &:hover {
+      border-color: var(--border-strong);
+    }
   }
-  .cli-feature {
-    padding: rem(20px) 0;
+  .feature-card-heading {
+    margin: 0;
+    @include font-size("medium");
+    font-weight: 600;
+  }
+  .feature-card-desc {
+    margin: rem(8px) 0 0;
+    color: var(--text-muted);
+    @include font-size("regular");
+  }
+
+  // Server
+  #cloud-section {
+    border-top: 1px solid var(--border);
+  }
+  .split {
+    > * {
+      min-width: 0;
+    }
+    display: grid;
+    gap: rem(40px);
+    align-items: center;
 
     @include breakpoint(lg) {
-      padding: rem(40px) 0;
+      grid-template-columns: 1fr 1fr;
+      gap: rem(64px);
     }
   }
-  .cli-feature-heading {
-    @include font-size("large");
-    font-weight: 600;
-    margin-bottom: 0;
-    // margin-left: rem(20px);
-    position: relative;
-    padding-left: 30px;
+  .server-points {
+    margin-top: rem(28px);
+    display: grid;
+    gap: rem(16px);
 
-    &:before {
-      position: absolute;
-      background: var(--accent);
-      -webkit-mask: url("/img/check-square.svg") no-repeat center / contain;
-      mask: url("/img/check-square.svg") no-repeat center / contain;
-      content: "";
-      height: 18px;
-      left: 0;
-      width: 18px;
-      top: 50%;
-      transform: translateY(-50%);
+    li {
+      padding-left: rem(16px);
+      border-left: 2px solid var(--accent);
     }
   }
-  .cli-feature-desc {
+  .server-point-heading {
     margin: 0;
+    @include font-size("regular");
+    font-weight: 600;
+  }
+  .server-point-desc {
+    margin: rem(2px) 0 0;
     color: var(--text-muted);
+    @include font-size("regular");
   }
-
-  .section-leading-img {
-    margin-bottom: rem(20px);
-    width: 100%;
-
-    @include breakpoint(md) {
-      width: auto;
-    }
-  }
-
-  .section-cta {
-    margin-top: rem(12px);
+  .server-link {
     display: inline-block;
+    margin-top: rem(28px);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
-
-  #feature-section {
+  // Closing CTA
+  .cta-band {
     .section-support {
-      max-width: rem(820px);
+      text-wrap: balance;
+    }
+    text-align: center;
+    padding: rem(48px) rem(24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(
+        ellipse 70% 90% at 50% 100%,
+        color-mix(in srgb, var(--accent) 10%, transparent),
+        transparent 70%
+      ),
+      var(--surface);
+
+    @include breakpoint(lg) {
+      padding: rem(72px) rem(24px);
     }
   }
-  #cloud-section {
-    .section-support {
-      max-width: rem(720px);
-    }
-
-    .cloud-features {
-      margin-top: rem(40px);
-    }
-    .feature-heading {
-      margin-top: rem(12px);
-    }
-  }
-  #oss-section {
-    .section-support {
-      @include breakpoint(md) {
-        max-width: rem(680px);
-      }
-    }
-    .section-img {
-      margin-top: rem(60px);
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
-      width: 100%;
-
-      @include breakpoint(md) {
-        width: 452px;
-      }
-    }
-    .cta-container {
-      margin-top: rem(60px);
-    }
-  }
-
 }
