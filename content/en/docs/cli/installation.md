@@ -31,7 +31,7 @@ Pre-built binaries are available for:
 
 ## Build from Source
 
-Requires Go 1.21+:
+Requires Go 1.27+:
 
 ```bash
 git clone https://github.com/dnote/dnote.git
