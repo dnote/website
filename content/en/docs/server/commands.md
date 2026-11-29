@@ -5,7 +5,7 @@ description: Dnote server CLI commands
 weight: 3
 ---
 
-The Dnote server provides CLI commands for managing your server instance and users.
+The Dnote server provides CLI commands for managing your server instance, users, and API tokens.
 
 ## Start Server
 
@@ -106,16 +106,83 @@ dnote-server user remove \
 
 **Important:** Users with existing notes or books cannot be removed. Delete all their notes and books first.
 
+Removing a user also deletes their sessions and API tokens.
+
 ### With Docker
 
-The Docker image sets `DBPath` for you, so run user commands inside the container without `--dbPath`:
+The Docker image sets `DBPath` for you, so run user and token commands inside the container without `--dbPath`:
 
 ```bash
 docker exec dnote ./dnote-server user list
 docker exec dnote ./dnote-server user create --email=user@example.com --password=yourpassword
+docker exec dnote ./dnote-server token list --email=user@example.com
 ```
 
 `user remove` asks for confirmation, so run it with `docker exec -it`.
+
+## API Token Management
+
+Manage a user's [API tokens](../api/#api-tokens) from the server. Users can also manage their own tokens in the web UI under **Settings > API tokens**.
+
+### Create Token
+
+Create an API token for a user:
+
+```bash
+dnote-server token create --email=user@example.com --name=backup --scopes=read:note,read:book
+```
+
+**Flags:**
+- `--email` - Email of the user who owns the token (required)
+- `--name` - Token name (required, up to 100 characters)
+- `--scopes` - Comma-separated [scopes](../api/#api-tokens), or `all` for every scope (required)
+- `--expiresInDays` - Days until the token expires (optional, up to 3650; by default the token never expires)
+- `--dbPath` - Path to database file (optional)
+
+The token is printed to stdout and isn't shown again, so copy it now.
+
+**Example with every scope and an expiration:**
+
+```bash
+dnote-server token create \
+  --email=user@example.com \
+  --name=laptop \
+  --scopes=all \
+  --expiresInDays=90
+```
+
+### List Tokens
+
+List a user's API tokens, one per line, as `id,name,scopes,prefix,created_at,last_used_at,expires_at`:
+
+```bash
+dnote-server token list --email=user@example.com
+```
+
+**Flags:**
+- `--email` - Email of the user who owns the tokens (required)
+- `--dbPath` - Path to database file (optional)
+
+**Example output:**
+
+```
+3,backup,read:note read:book,dnote_AbC123,2026-11-28T09:12:44Z,2026-11-28T10:01:02Z,
+```
+
+The prefix is the start of the token, to help you tell tokens apart. `last_used_at` is empty for a token that was never used, and `expires_at` is empty for a token that never expires.
+
+### Revoke Token
+
+Revoke an API token by its id from `token list`:
+
+```bash
+dnote-server token revoke --email=user@example.com --id=3
+```
+
+**Flags:**
+- `--email` - Email of the user who owns the token (required)
+- `--id` - Token id (required)
+- `--dbPath` - Path to database file (optional)
 
 ## Version
 
@@ -137,4 +204,6 @@ dnote-server
 dnote-server start --help
 dnote-server user
 dnote-server user create --help
+dnote-server token
+dnote-server token create --help
 ```
