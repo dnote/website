@@ -17,6 +17,10 @@ dnote-server start
 
 See [Configuration](../configuration/) for available flags and environment variables.
 
+At startup the server logs its version, port, base URL, database path, and whether registration and email are enabled. Check this line first if something looks misconfigured.
+
+The server shuts down gracefully on `SIGINT` or `SIGTERM`: it stops accepting new requests and waits up to 10 seconds for in-flight requests, such as syncs, to finish.
+
 ## User Management
 
 ### Create User
@@ -39,6 +43,23 @@ dnote-server user create \
   --dbPath=/var/lib/dnote/server.db \
   --email=user@example.com \
   --password=yourpassword
+```
+
+### List Users
+
+List all users, one per line, as `uuid,email,created_at`:
+
+```bash
+dnote-server user list
+```
+
+**Flags:**
+- `--dbPath` - Path to database file (optional)
+
+**Example output:**
+
+```
+a1b2c3d4-e5f6-7890-abcd-ef1234567890,user@example.com,2025-11-01T21:27:27Z
 ```
 
 ### Reset Password
@@ -84,6 +105,17 @@ dnote-server user remove \
 ```
 
 **Important:** Users with existing notes or books cannot be removed. Delete all their notes and books first.
+
+### With Docker
+
+The Docker image sets `DBPath` for you, so run user commands inside the container without `--dbPath`:
+
+```bash
+docker exec dnote ./dnote-server user list
+docker exec dnote ./dnote-server user create --email=user@example.com --password=yourpassword
+```
+
+`user remove` asks for confirmation, so run it with `docker exec -it`.
 
 ## Version
 

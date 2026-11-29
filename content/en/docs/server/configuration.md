@@ -13,7 +13,7 @@ Each option can be set via flag or environment variable:
 - `--dbPath` / `DBPath` - Database file path. Default: `$XDG_DATA_HOME/dnote/server.db`
 - `--disableRegistration` / `DisableRegistration` - Disable user registration. Default: `false`
 - `--logLevel` / `LOG_LEVEL` - Log level (`debug`, `info`, `warn`, `error`). Default: `info`
-- `--baseUrl` / `BaseURL` - Full server URL (no trailing slash). Default: `http://localhost:3001`
+- `--baseUrl` / `BaseURL` - Full server URL (no trailing slash). Default: `http://localhost:3001`. Set this to the public URL you use to reach the server, such as `https://dnote.example.com`, so links in emails point to the right place.
 
 ## Examples
 
@@ -48,9 +48,11 @@ dnote-server start \
 
 ## Email (Optional)
 
-Email is not required. Configure SMTP only if you want to send password reset and welcome emails. If not configured, emails will be logged to the console instead. Set the following environment variables:
+Email is not required. Configure SMTP only if you want users to reset their own passwords by email. Set the following environment variables:
 
 - `SmtpHost` - SMTP server hostname
 - `SmtpPort` - SMTP server port (default: `587`)
 - `SmtpUsername` - SMTP username
 - `SmtpPassword` - SMTP password
+
+Without SMTP, the password reset page tells users to ask the server admin, who can reset a password with [`dnote-server user reset-password`](../commands/#reset-password). The startup log shows whether email is enabled.

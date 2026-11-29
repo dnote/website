@@ -54,6 +54,22 @@ docker compose up -d
 ```
 
 
+### Managing Users
+
+Run server commands inside the container:
+
+```bash
+docker exec dnote ./dnote-server user list
+```
+
+See [Server Commands](../commands/#user-management) for all user commands.
+
+### Health and Restarts
+
+The image includes a healthcheck against [`/health`](../api/#health), which fails if the server can't read its database. Check it with `docker ps` or `docker inspect --format '{{.State.Health.Status}}' dnote`.
+
+`docker compose down` and `docker restart` stop the server gracefully, so syncs in progress finish before the container exits.
+
 ## Docker run
 
 If you prefer to use `docker run` instead of Docker Compose:

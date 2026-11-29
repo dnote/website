@@ -46,6 +46,8 @@ Restart=always
 RestartSec=3
 WorkingDirectory=/var/lib/dnote
 
+Environment="DBPath=/var/lib/dnote/server.db"
+Environment="BaseURL=https://dnote.example.com"
 ExecStart=/usr/local/bin/dnote-server start
 
 [Install]
@@ -199,8 +201,11 @@ sudo -u dnote sqlite3 /var/lib/dnote/server.db ".tables"
 Verify configuration:
 
 ```bash
-# Check if server responds
-curl http://localhost:3001
+# Check if server responds and can read its database
+curl http://localhost:3001/health
+
+# Check the settings the server started with
+sudo journalctl -u dnote -g "Dnote server starting" -n 1 --no-pager
 
 # Check environment variables
 sudo systemctl show dnote --property=Environment

@@ -4,6 +4,18 @@ description: Common issues and solutions for Dnote server
 weight: 10
 ---
 
+## Web UI
+
+### Password reset page says to ask the server admin
+
+The server has no SMTP configured, so it can't send reset emails. Reset the password from the server:
+
+```bash
+dnote-server user reset-password --email=user@example.com --password=newpassword
+```
+
+Or [configure email](../configuration/#email-optional).
+
 ## Server Data Management
 
 ### Clearing Server Data
