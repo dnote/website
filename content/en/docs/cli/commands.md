@@ -67,6 +67,7 @@ dnote view <note-id>          # View a specific note
 - `--name-only` - Print book names only (when listing books)
 - `--content-only` - Print note content only (when viewing a note)
 - `--json` - Print the output as JSON
+- `--browser` - Open books, a book, or a note in a web browser (can't be used with the other options)
 - `--limit <n>` - List at most n notes (when listing notes in a book)
 - `--since <time>` - List notes added or edited since an RFC 3339 time, like `2026-01-02T15:04:05Z` (when listing notes in a book)
 - `--sort <order>` - `oldest` (default, first added first) or `newest` (last added first) (when listing notes in a book)
@@ -85,7 +86,26 @@ dnote view 12
 
 # List the 10 newest notes in docker book added or edited since a time
 dnote view docker --sort newest --limit 10 --since 2026-01-02T00:00:00Z
+
+# Browse books, a book, or a note in a web browser
+dnote view --browser
+dnote view docker --browser
+dnote view 12 --browser
 ```
+
+**Browser:**
+
+`--browser` serves your notes on localhost, on a random port, and opens the page in your default browser. It keeps running until you press Ctrl+C. It needs no server or sign-in, and it only reads your notes.
+
+```
+serving at http://127.0.0.1:54321/ (press Ctrl+C to stop)
+```
+
+- Every page has a search box that uses the same search as [`dnote find`](#find).
+- A book page lists its notes. A note page shows the rendered markdown, its ID, uuid, timestamps, and sync fields, and the raw markdown and JSON (the same as `dnote view <note-id> --json`).
+- The **About** link on the books page shows your database and config paths, config values, and sync status, such as when you last synced and how many changes aren't synced yet.
+- Reload the page to see edits.
+- To link to another note, use its uuid as the link target, like `[setup notes](5ab7d8bd-11da-42ed-af75-cf1db8f46f8b)`. Get a note's uuid with `dnote view <note-id> --json`.
 
 ### Edit
 

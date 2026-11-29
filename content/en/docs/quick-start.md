@@ -39,6 +39,9 @@ dnote view docker
 # List all books
 dnote view
 
+# Browse your notes in a web browser
+dnote view --browser
+
 # Search with full-text search ("cleaning container" finds "clean up...containers")
 dnote find "cleaning container"
 
